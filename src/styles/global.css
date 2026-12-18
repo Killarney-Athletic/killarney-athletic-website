@@ -265,15 +265,16 @@ img { display: block; max-width: 100%; }
 }
 .home-hero__snow {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .home-hero__snow::before,
 .home-hero__snow::after {
   position: absolute;
-  inset: 0;
+  inset: -199px 0 0 calc(-1 * var(--snow-tile-width));
   content: '';
   background-image:
     radial-gradient(circle at 18% 24%, #fff 1px, transparent 2px),
@@ -300,7 +301,12 @@ img { display: block; max-width: 100%; }
 }
 
 @keyframes christmas-snowfall {
-  to { background-position: calc(var(--snow-offset-x) + var(--snow-tile-width)) calc(var(--snow-offset-y) + 199px); }
+  to { transform: translate(var(--snow-tile-width), 199px); }
+}
+
+@media (max-width: 580px) {
+  .home-hero__snow::before { opacity: .7; }
+  .home-hero__snow::after { opacity: .4; }
 }
 
 @media (prefers-reduced-motion: reduce) {
