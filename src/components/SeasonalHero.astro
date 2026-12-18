@@ -1,0 +1,67 @@
+---
+import HeroSection from './HeroSection.astro';
+import christmasHeroImageUrl from '../assets/images/backgrounds/christmas-hero.jpeg?url';
+import christmasGreetingUrl from '../assets/images/backgrounds/christmas-greeting.svg?url';
+import newYearHeroImageUrl from '../assets/images/backgrounds/new-year-hero.jpeg?url';
+import newYearGreetingUrl from '../assets/images/backgrounds/new-year-greeting.svg?url';
+
+interface Props {
+  season: 'christmas' | 'new-year';
+}
+
+const { season } = Astro.props;
+const isNewYear = season === 'new-year';
+const greeting = isNewYear ? 'Happy New Year from Killarney Athletic A.F.C.' : 'Happy Christmas from Killarney Athletic A.F.C.';
+---
+
+<HeroSection
+  variant="registration"
+  class="home-hero--christmas"
+  title={greeting}
+  background={isNewYear ? newYearHeroImageUrl : christmasHeroImageUrl}
+>
+  <Fragment slot="decoration">
+    {isNewYear ? (
+      <div class="home-hero__fireworks" aria-hidden="true"></div>
+    ) : <div class="home-hero__snow" aria-hidden="true"></div>}
+  </Fragment>
+  <Fragment slot="title">
+    <img class="home-hero__christmas-greeting" src={isNewYear ? newYearGreetingUrl : christmasGreetingUrl} width={isNewYear ? 2464 : 2662} height={isNewYear ? 802 : 874} alt={greeting} />
+  </Fragment>
+  <Fragment slot="actions"><slot name="actions" /></Fragment>
+</HeroSection>
+
+<script>
+  const layer = document.querySelector<HTMLElement>('.home-hero__fireworks');
+  if (layer) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const { Fireworks } = await import('fireworks-js');
+    let fireworks: InstanceType<typeof Fireworks> | undefined;
+
+    function syncFireworks() {
+      if (reducedMotion.matches || document.hidden) {
+        fireworks?.stop(true);
+        fireworks = undefined;
+      } else if (layer && !fireworks) {
+        fireworks = new Fireworks(layer, {
+          intensity: 9,
+          particles: 60,
+          traceLength: 4,
+          traceSpeed: 5,
+          acceleration: 1.015,
+          explosion: 4,
+          delay: { min: 38, max: 72 },
+          hue: { min: 200, max: 225 },
+          brightness: { min: 65, max: 97 },
+          rocketsPoint: { min: 12, max: 88 },
+          sound: { enabled: false },
+        });
+        fireworks.start();
+      }
+    }
+
+    syncFireworks();
+    reducedMotion.addEventListener('change', syncFireworks);
+    document.addEventListener('visibilitychange', syncFireworks);
+  }
+</script>

@@ -33,7 +33,7 @@ const Heading = headingLevel;
   <div class="page-header__body">
     <div>
       <slot name="meta" />
-      <Heading class="page-header__title">{title}</Heading>
+      <Heading class="page-header__title"><slot name="title">{title}</slot></Heading>
       {(intro || Astro.slots.has('intro')) && (
         <p><slot name="intro">{intro}</slot></p>
       )}
