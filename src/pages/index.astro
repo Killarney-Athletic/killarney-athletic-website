@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import ImageCtaSection from '../components/ImageCtaSection.astro';
-import LogoCloud from '../components/LogoCloud.astro';
 import HeroSection from '../components/HeroSection.astro';
+import SeasonalHero from '../components/SeasonalHero.astro';
+import { getHeroSeason } from '../lib/christmas';
+import LogoCloud from '../components/LogoCloud.astro';
 import NewsCard from '../components/NewsCard.astro';
 import FullBleedCarousel from '../components/FullBleedCarousel.astro';
 import { getPosts } from '../lib/wordpress';
@@ -152,6 +154,7 @@ for (const match of [...faiData.matches].filter((item) => item.status === 'past'
   if (!latestResultByTeam.has(match.teamId)) latestResultByTeam.set(match.teamId, match);
 }
 const fixtureTimeline = [...latestResultByTeam.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+const heroSeason = getHeroSeason();
 const faiUpdatedAt = new Intl.DateTimeFormat('en-IE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Dublin' }).format(new Date(faiData.sourceUpdatedAt));
 const formatFixtureDate = (value: string) => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(value));
 const formatFixtureTime = (value: string) => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(value)).replace('a.m.', 'am').replace('p.m.', 'pm');
@@ -162,16 +165,10 @@ const formatFixtureTime = (value: string) => new Intl.DateTimeFormat('en-IE', { 
   description="Official Killarney Athletic A.F.C. channel. Fixtures, results, club news, academy registrations, online club shop, and community events from Woodlawn."
   canonicalPath="/"
 >
-  <HeroSection
-    variant="registration"
-    eyebrow="Registration open · 2026/27"
-    title={'Join\u00A0Killarney Athletic\u00A0A.F.C.'}
-    background={registrationHeroImageUrl}
-    overlayImage={membershipPlayerImageUrl}
-  >
-    <Fragment slot="intro">Registrations are now <strong>open for the 2026/27 season</strong> for our youngest Academy players through to Youth and Senior teams.</Fragment>
-    <Fragment slot="actions">
+  {heroSeason ? (
+    <SeasonalHero season={heroSeason}>
       <Button
+        slot="actions"
         href={CLUB_LINKS.clubforce.membership}
         label="Register for 2026/27"
         size="md"
@@ -179,8 +176,27 @@ const formatFixtureTime = (value: string) => new Intl.DateTimeFormat('en-IE', { 
         target="_blank"
         rel="noopener noreferrer"
       />
-    </Fragment>
-  </HeroSection>
+    </SeasonalHero>
+  ) : (
+    <HeroSection
+      variant="registration"
+      eyebrow="Registration open · 2026/27"
+      title={'Join\u00A0Killarney Athletic\u00A0A.F.C.'}
+      background={registrationHeroImageUrl}
+      overlayImage={membershipPlayerImageUrl}
+    >
+      <Fragment slot="intro">Registrations are now <strong>open for the 2026/27 season</strong> for our youngest Academy players through to Youth and Senior teams.</Fragment>
+      <Button
+        slot="actions"
+        href={CLUB_LINKS.clubforce.membership}
+        label="Register for 2026/27"
+        size="md"
+        variant="primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    </HeroSection>
+  )}
 
   <ActiveNotices notices={noticesAwaitingExpiry} />
 

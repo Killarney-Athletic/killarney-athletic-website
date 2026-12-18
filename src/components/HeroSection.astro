@@ -44,6 +44,7 @@ const {
         aria-hidden="true"
       />
     )}
+    <slot name="decoration" />
     <PageHeader
       class="home-hero__content"
       variant="hero"
@@ -53,6 +54,7 @@ const {
       headingLevel={headingLevel}
     >
       {eyebrow && <p slot="meta" class="eyebrow home-hero__eyebrow">{eyebrow}</p>}
+      {Astro.slots.has('title') && <slot name="title" slot="title" />}
       {Astro.slots.has('intro') && <slot name="intro" slot="intro" />}
       <div slot="actions" class="home-hero__actions">
         <slot name="actions" />

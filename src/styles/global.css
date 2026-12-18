@@ -236,6 +236,91 @@ img { display: block; max-width: 100%; }
 .home-hero--registration .home-hero__panel::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(0 18 52 / 90%) 0%, rgb(0 35 102 / 72%) 46%, rgb(0 35 102 / 22%) 100%); content: ''; }
 .home-hero--registration .page-header__title { color: white; }
 .home-hero--registration .page-header--hero .page-header__title { max-width: none; font-size: clamp(2rem, 5vw, 4.3rem); white-space: nowrap; }
+.home-hero--christmas.home-hero--registration .home-hero__panel {
+  min-height: 0;
+  padding-block: clamp(.75rem, 2vw, 1.5rem);
+}
+.home-hero--christmas.home-hero--registration .page-header--hero .page-header__title {
+  width: 100%;
+  max-width: none;
+}
+.home-hero--christmas .home-hero__content {
+  max-width: none;
+  justify-items: center;
+}
+.home-hero--christmas .page-header__body {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-hero__christmas-greeting {
+  display: block;
+  width: min(100%, 640px);
+  height: auto;
+  margin-inline: auto;
+  margin-block: 1.5rem;
+}
+.home-hero--christmas .home-hero__actions {
+  justify-content: center;
+  margin-top: .5625rem;
+}
+.home-hero__snow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-hero__snow::before,
+.home-hero__snow::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image:
+    radial-gradient(circle at 18% 24%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 38% 79%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 49% 12%, #fff 1.25px, transparent 2.25px),
+    radial-gradient(circle at 64% 57%, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 83% 86%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 93% 36%, #fff 1px, transparent 2px);
+  --snow-tile-width: 173px;
+  --snow-offset-x: 0px;
+  --snow-offset-y: 0px;
+  background-size: var(--snow-tile-width) 199px;
+  background-position: var(--snow-offset-x) var(--snow-offset-y);
+  opacity: .48;
+  animation: christmas-snowfall 18s linear infinite;
+}
+
+.home-hero__snow::after {
+  --snow-tile-width: 239px;
+  --snow-offset-x: 70px;
+  --snow-offset-y: -85px;
+  opacity: .27;
+  animation-duration: 27s;
+}
+
+@keyframes christmas-snowfall {
+  to { background-position: calc(var(--snow-offset-x) + var(--snow-tile-width)) calc(var(--snow-offset-y) + 199px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__snow, .home-hero__fireworks { display: none; }
+}
+
+.home-hero--christmas .home-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero__fireworks {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  filter: saturate(.72);
+}
+
 .home-hero--registration .page-header p:not(.home-hero__eyebrow) { color: rgb(255 255 255 / 82%); }
 .home-hero--registration .home-hero__eyebrow { color: rgb(255 255 255 / 76%); }
 .home-hero__eyebrow { margin: 0 0 .8rem; color: var(--brand-royal); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
